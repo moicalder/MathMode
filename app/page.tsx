@@ -210,11 +210,34 @@ export default function Home() {
     setShowNewRecord(false)
   }, [])
 
+  const playAgain = useCallback(() => {
+    // Reset to operator selection but keep the user's name
+    setGameState('operator')
+    setCurrentProblem(null)
+    setUserAnswer('')
+    setResults([])
+    setShowFeedback(false)
+    setLastResult(null)
+    setShowNewRecord(false)
+  }, [])
+
   useEffect(() => {
     if (gameState === 'playing' && !currentProblem) {
       startNewProblem()
     }
   }, [gameState, currentProblem, startNewProblem])
+
+  useEffect(() => {
+    // Clear session data when entering digits or operator states (starting a new session)
+    if (gameState === 'digits' || gameState === 'operator') {
+      setCurrentProblem(null)
+      setUserAnswer('')
+      setResults([])
+      setShowFeedback(false)
+      setLastResult(null)
+      setShowNewRecord(false)
+    }
+  }, [gameState])
 
   useEffect(() => {
     // Load leaderboard on component mount
@@ -470,7 +493,7 @@ export default function Home() {
               🏆 Leaderboard
             </button>
             <button
-              onClick={resetGame}
+              onClick={playAgain}
               className="btn-primary flex-1"
             >
               Practice Again
